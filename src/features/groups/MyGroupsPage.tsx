@@ -82,6 +82,9 @@ export function MyGroupsPage() {
       <Link to="/groups">← 모임·대결</Link>
       <h1>내 모임·대결</h1>
       {state.status === 'ready' && (
+        <Link to="/groups/notifications">모임 알림</Link>
+      )}
+      {state.status === 'ready' && (
         <MemberGroups key={state.user.id} userId={state.user.id} />
       )}
       {state.status === 'signed-out' && (

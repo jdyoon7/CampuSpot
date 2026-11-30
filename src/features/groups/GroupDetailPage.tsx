@@ -18,6 +18,9 @@ import {
 } from './api';
 import { GroupForm } from './GroupForm';
 import { GroupFacts } from './GroupsPage';
+import { GroupSeries } from './GroupSeries';
+import { MatchResult } from '../matches/MatchResult';
+import { useGroupRealtime } from './notifications';
 
 type Changed = (message: string) => void;
 type Pending = NonNullable<Awaited<ReturnType<typeof getMyApplication>>>;
@@ -49,6 +52,10 @@ function ApplicantPanel({
     };
   }, [group.id, retry, userId]);
   const remaining = group.capacity - group.approved_seats;
+  const matchStarted =
+    group.kind === 'match' &&
+    group.status !== 'canceled' &&
+    Date.parse(group.starts_at) <= Date.now();
   const beforeStart =
     Date.parse(group.starts_at) > Date.now() && group.status !== 'canceled';
   return (
@@ -76,6 +83,9 @@ function ApplicantPanel({
               내 신청 상태 · {statusLabels[application.status]} (
               {application.party_size}명)
             </p>
+          )}
+          {matchStarted && application?.status === 'approved' && (
+            <MatchResult applicationId={application.id} side="away" />
           )}
           {application &&
             beforeStart &&
@@ -241,6 +251,12 @@ function HostPanel({
                   />
                 </div>
               )}
+              {group.kind === 'match' &&
+                group.status !== 'canceled' &&
+                Date.parse(group.starts_at) <= Date.now() &&
+                item.status === 'approved' && (
+                  <MatchResult applicationId={item.id} side="host" />
+                )}
               {canManage && item.status === 'approved' && (
                 <details>
                   <summary>참가 해제</summary>
@@ -273,6 +289,14 @@ export function GroupDetailPage({ kind }: { kind: 'meetup' | 'match' }) {
   }>();
   const userId = state.status === 'ready' ? state.user.id : undefined;
   const status = state.status;
+  const update = useCallback(
+    (changedGroupId?: string) => {
+      if (!changedGroupId || changedGroupId === groupId)
+        setVersion((value) => value + 1);
+    },
+    [groupId],
+  );
+  useGroupRealtime(userId, update, false);
   const verified =
     state.status === 'ready' ? state.account.verifiedUniversityId : null;
   const visibilityKey = [groupId, status, userId, verified].join(':');
@@ -331,6 +355,13 @@ export function GroupDetailPage({ kind }: { kind: 'meetup' | 'match' }) {
               </button>
             </div>
           </section>
+          {group.series_id && (
+            <GroupSeries
+              key={group.series_id + version}
+              seriesId={group.series_id}
+              activeId={group.id}
+            />
+          )}
           {notice && <p role="status">{notice}</p>}
           {userId === group.organizer_id ? (
             <HostPanel group={group} version={version} onChanged={change} />
