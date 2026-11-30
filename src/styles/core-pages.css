@@ -1,0 +1,126 @@
+.core-page {
+  --core-surface: #fff;
+  --core-border: #d5e3d8;
+  --core-soft: #edf6ef;
+  --core-accent: #166534;
+  display: grid;
+  gap: 1.2rem;
+}
+.core-home-intro {
+  display: grid;
+  gap: 0.55rem;
+  padding: clamp(1.3rem, 4vw, 2.7rem);
+  border-radius: 1rem;
+  background: #165638;
+  color: white;
+}
+.core-home-intro h1 {
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 750;
+}
+.core-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.8rem;
+}
+.core-tile,
+.core-panel {
+  padding: 1rem;
+  border: 1px solid var(--core-border);
+  border-radius: 0.85rem;
+  background: var(--core-surface);
+}
+.core-tile {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.core-tile svg,
+.core-section-heading a {
+  color: var(--core-accent);
+}
+.core-tile:hover {
+  background: var(--core-soft);
+}
+.core-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.8rem;
+}
+.core-page h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.core-section-heading a {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  min-height: 44px;
+}
+.core-offers,
+.core-stack {
+  display: grid;
+  gap: 0.8rem;
+}
+.core-offers li + li,
+.core-stack > li + li {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--core-border);
+}
+.core-offers li a,
+.core-post-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.core-offers li p {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.core-form fieldset,
+.core-form label {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.core-form input,
+.core-form textarea {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--core-border);
+  border-radius: 0.5rem;
+}
+.core-form button,
+.core-actions button {
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--core-border);
+  border-radius: 0.5rem;
+  background: var(--core-soft);
+}
+.core-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.core-copy {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.core-meta {
+  font-size: 0.88rem;
+}
+@media (prefers-color-scheme: dark) {
+  .core-page {
+    --core-surface: #1c2a21;
+    --core-border: #3a5241;
+    --core-soft: #243a2d;
+    --core-accent: #86efac;
+  }
+}

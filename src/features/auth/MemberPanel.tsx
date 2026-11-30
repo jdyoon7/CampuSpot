@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ActionForm } from './ActionForm';
 import { SchoolSelect } from './SchoolSelect';
 import { type AuthState, useAuth } from '../../shared/auth/useAuth';
@@ -9,6 +10,7 @@ import {
   saveProfile,
   confirmMailbox,
 } from '../../shared/auth/account';
+import { canReview } from '../discounts/api/review';
 const roleLabels = {
   member: '일반 회원',
   verified_student: '인증 대학생',
@@ -96,6 +98,7 @@ export function MemberPanel({
         <h2>{profile.nickname}</h2>
         <p>{state.user.email}</p>
         <p>{roles.map((r) => roleLabels[r]).join(' · ')}</p>
+        {canReview(roles) && <Link to="/admin">관리자 화면</Link>}
         <ActionForm
           label="로그아웃"
           submit={async () => {

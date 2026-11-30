@@ -10,7 +10,10 @@ import {
 import { groupsRoutes } from '../features/groups/routes';
 import { eventsRoutes } from '../features/events/routes';
 import { discountsRoutes } from '../features/discounts/routes';
-import { ModuleStatus } from '../shared/components/ModuleStatus';
+import { AdminPage } from '../features/admin/AdminPage';
+import { HomePage } from '../features/home/HomePage';
+import { CommunityPage } from '../features/community/CommunityPage';
+import '../styles/core-pages.css';
 export function App() {
   return (
     <>
@@ -37,15 +40,10 @@ export function App() {
       </nav>
       <main>
         <Routes>
-          <Route
-            path="/"
-            element={
-              <ModuleStatus
-                title="CampuSpot"
-                description="대학생 여가·교류 통합 플랫폼 · 세 명이 함께 만드는 개발 시작 화면"
-              />
-            }
-          />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/community" element={<CommunityPage />} />
+          <Route path="/community/:postId" element={<CommunityPage />} />
           {groupsRoutes}
           {eventsRoutes}
           {discountsRoutes}
