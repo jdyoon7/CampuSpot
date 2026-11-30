@@ -1026,6 +1026,73 @@ export type Database = {
           },
         ]
       }
+      group_match_schedule_proposals: {
+        Row: {
+          application_id: string
+          created_at: string
+          group_id: string
+          id: string
+          note: string
+          previous_starts_at: string
+          previous_venue: string
+          proposed_starts_at: string
+          proposed_venue: string
+          proposer_id: string
+          resolved_at: string | null
+          status: string
+        }
+        Insert: {
+          application_id: string
+          created_at?: string
+          group_id: string
+          id?: string
+          note: string
+          previous_starts_at: string
+          previous_venue: string
+          proposed_starts_at: string
+          proposed_venue: string
+          proposer_id: string
+          resolved_at?: string | null
+          status?: string
+        }
+        Update: {
+          application_id?: string
+          created_at?: string
+          group_id?: string
+          id?: string
+          note?: string
+          previous_starts_at?: string
+          previous_venue?: string
+          proposed_starts_at?: string
+          proposed_venue?: string
+          proposer_id?: string
+          resolved_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_match_schedule_proposals_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "group_applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_match_schedule_proposals_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "group_recruitments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_match_schedule_proposals_proposer_id_fkey"
+            columns: ["proposer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       group_notifications: {
         Row: {
           created_at: string
@@ -1419,6 +1486,14 @@ export type Database = {
       review_group_match: {
         Args: { p_application_id: string; p_rating: number; p_body: string }
         Returns: undefined
+      }
+      propose_group_match_schedule: {
+        Args: { p_application_id: string; p_starts_at: string; p_venue: string; p_note: string }
+        Returns: string
+      }
+      decide_group_match_schedule: {
+        Args: { p_id: string; p_decision: string }
+        Returns: string
       }
       read_group_notification: { Args: { p_id: string }; Returns: undefined }
       confirm_school_email: { Args: { p_code: string }; Returns: boolean }

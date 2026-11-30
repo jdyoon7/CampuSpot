@@ -14,6 +14,12 @@
 .groups-filters {
   grid-column: 1 / -1;
 }
+.groups-extra-filters {
+  grid-column: 1 / -1;
+}
+.groups-extra-filters > div {
+  margin-top: 0.65rem;
+}
 .groups-filters label,
 .core-form label.groups-check {
   display: flex;

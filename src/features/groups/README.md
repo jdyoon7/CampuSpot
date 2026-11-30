@@ -19,3 +19,7 @@
 `20261130071600_groups_series_results_alerts.sql`을 적용하면 반복 모집, 결과·후기, 그룹 알림과 알림용 Realtime publication이 추가됩니다.
 
 전체 검사, 모바일 E2E 6개와 신규 SQL 23개를 통과했습니다. 팀 개발 DB에서 회차 생성, 실시간 신청·승인 알림, 읽음 상태, 경기 점수와 양팀 후기를 확인했습니다. [Supabase Realtime 문서](https://supabase.com/docs/guides/realtime/postgres-changes)
+
+## 상세 검색
+
+제목과 방식 외에 한국 날짜 기준 시작·종료일, 장소, 최대 참가비, 필요한 잔여 인원으로 모임과 대결을 검색합니다. 일반 모임은 정기 모집만 표시하는 조건을 함께 적용할 수 있습니다.
