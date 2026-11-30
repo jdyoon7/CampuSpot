@@ -1079,6 +1079,21 @@ export type Database = {
           object_path: string;
         }[];
       };
+      get_public_discount_offer: {
+        Args: { p_offer_id: string };
+        Returns: {
+          id: string;
+          store_name: string;
+          details: string;
+          source_url: string;
+          starts_on: string | null;
+          ends_on: string | null;
+          verified_at: string;
+          available_weekdays: number[] | null;
+          business_id: string | null;
+          branch_name: string | null;
+        }[];
+      };
       list_discount_map_businesses: {
         Args: { p_limit?: number; p_offset?: number };
         Returns: {

@@ -8,6 +8,7 @@ import {
   type SearchFilters,
 } from '../api/search';
 import { withBookmarkStatus } from '../api/bookmarks';
+import { offerPath } from '../api/detail';
 import { BookmarkButton } from './BookmarkButton';
 import { ReportList } from './ReportList';
 import { OfferDetails } from './OfferDetails';
@@ -206,7 +207,9 @@ export function PublishedOffers({
       >
         {(offer) => (
           <>
-            <strong>{offer.store_name}</strong>
+            <strong>
+              <Link to={offerPath(offer.id)}>{offer.store_name}</Link>
+            </strong>
             <OfferDetails offer={offer} />
             {offer.discount_percent && <p>{offer.discount_percent}% 할인</p>}
             {offer.discount_amount && (

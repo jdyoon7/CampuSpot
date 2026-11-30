@@ -4,8 +4,7 @@ import { AccountError, client, errorFor } from '../../shared/auth/account';
 import { useAuth } from '../../shared/auth/useAuth';
 import { formatKoreanDate } from '../../shared/lib/date';
 import { ActionForm } from '../auth/ActionForm';
-import { businessName } from '../business/api';
-import { businessPath } from '../business/BusinessDirectory';
+import { offerPath } from '../discounts/api/detail';
 import { ReportList } from '../discounts/components/ReportList';
 import {
   listBusinessAlerts,
@@ -29,8 +28,8 @@ function AlertRow({ item }: { item: BusinessAlert }) {
         </strong>
         <span>{read ? '읽음' : '안 읽음'}</span>
       </div>
-      <Link to={businessPath + '/' + item.business_id}>
-        {businessName(item)} 혜택 보기
+      <Link to={offerPath(item.offer_id)}>
+        {item.branch_name} 혜택 상세 보기
       </Link>
       {item.kind === 'ending' && item.ends_on && (
         <p>이용 기한 {item.ends_on}</p>
