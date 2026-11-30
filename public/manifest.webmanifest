@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "CampuSpot",
+  "short_name": "CampuSpot",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#166534",
+  "background_color": "#f5f8f1",
+  "icons": [
+    {
+      "src": "/app-icons/campuspot-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icons/campuspot-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
