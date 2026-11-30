@@ -134,7 +134,7 @@ export async function saveGroup(form: FormData, group?: Group) {
       'invalid_start',
       '현재보다 뒤의 모임 시간을 선택해 주세요.',
     );
-  const { data, error } = await client().rpc('save_group_recruitment', {
+  const args = {
     p_title: values.title,
     p_description: values.description,
     p_category: values.category,
@@ -143,13 +143,28 @@ export async function saveGroup(form: FormData, group?: Group) {
     p_venue: values.venue,
     p_fee_krw: values.fee_krw,
     p_capacity: values.capacity,
-    p_kind: values.kind,
     p_party_name: values.party_name,
     p_school_only: group
       ? group.university_id !== null
       : form.has('school_only'),
-    p_id: group?.id,
-  });
+  };
+  const occurrences = z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(8)
+    .parse(form.get('occurrences') ?? 1);
+  const { data, error } =
+    !group && values.kind === 'meetup' && occurrences > 1
+      ? await client().rpc('create_weekly_group_series', {
+          ...args,
+          p_occurrences: occurrences,
+        })
+      : await client().rpc('save_group_recruitment', {
+          ...args,
+          p_kind: values.kind,
+          p_id: group?.id,
+        });
   if (error)
     throw failure(
       error,

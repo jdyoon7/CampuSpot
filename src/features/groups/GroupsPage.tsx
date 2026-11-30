@@ -22,6 +22,7 @@ export function GroupFacts({ group }: { group: Group }) {
       <p>
         {groupState(group)} · {category} · {format}
         {group.university_id ? ' · 같은 학교' : ''}
+        {group.occurrence ? ` · 정기 모임 ${group.occurrence}회` : ''}
       </p>
       <p>
         {formatKoreanDate(group.starts_at)} · {group.venue}
@@ -95,7 +96,10 @@ export default function GroupsPage({
           </Link>
         )}
         {state.status === 'ready' && (
-          <Link to="/groups/mine">내 모임·대결</Link>
+          <>
+            <Link to="/groups/mine">내 모임·대결</Link>
+            <Link to="/groups/notifications">모임 알림</Link>
+          </>
         )}
         {state.status === 'signed-out' && (
           <Link to="/me">모집하려면 로그인</Link>

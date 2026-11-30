@@ -949,6 +949,125 @@ export type Database = {
           },
         ]
       }
+      group_match_results: {
+        Row: {
+          application_id: string
+          away_score: number
+          created_at: string
+          host_score: number
+          note: string
+        }
+        Insert: {
+          application_id: string
+          away_score: number
+          created_at?: string
+          host_score: number
+          note: string
+        }
+        Update: {
+          application_id?: string
+          away_score?: number
+          created_at?: string
+          host_score?: number
+          note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_match_results_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: true
+            referencedRelation: "group_applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_match_reviews: {
+        Row: {
+          application_id: string
+          author_id: string
+          body: string
+          created_at: string
+          id: string
+          rating: number
+          side: string
+        }
+        Insert: {
+          application_id: string
+          author_id: string
+          body: string
+          created_at?: string
+          id?: string
+          rating: number
+          side: string
+        }
+        Update: {
+          application_id?: string
+          author_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          rating?: number
+          side?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_match_reviews_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "group_match_results"
+            referencedColumns: ["application_id"]
+          },
+          {
+            foreignKeyName: "group_match_reviews_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_notifications: {
+        Row: {
+          created_at: string
+          group_id: string
+          id: string
+          kind: string
+          read_at: string | null
+          recipient_id: string
+        }
+        Insert: {
+          created_at?: string
+          group_id: string
+          id?: string
+          kind: string
+          read_at?: string | null
+          recipient_id: string
+        }
+        Update: {
+          created_at?: string
+          group_id?: string
+          id?: string
+          kind?: string
+          read_at?: string | null
+          recipient_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_notifications_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "group_recruitments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_notifications_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       group_recruitments: {
         Row: {
           approved_seats: number
@@ -961,6 +1080,8 @@ export type Database = {
           id: string
           kind: string
           organizer_id: string
+          series_id: string | null
+          occurrence: number | null
           party_name: string | null
           remaining_seats: number
           starts_at: string
@@ -983,6 +1104,8 @@ export type Database = {
           organizer_id: string
           party_name?: string | null
           remaining_seats?: never
+          series_id?: string | null
+          occurrence?: number | null
           starts_at: string
           status?: string
           title: string
@@ -1003,6 +1126,8 @@ export type Database = {
           organizer_id?: string
           party_name?: string | null
           remaining_seats?: never
+          series_id?: string | null
+          occurrence?: number | null
           starts_at?: string
           status?: string
           title?: string
@@ -1271,6 +1396,31 @@ export type Database = {
         Args: { p_id: string; p_status: string }
         Returns: undefined
       }
+      create_weekly_group_series: {
+        Args: {
+          p_title: string
+          p_description: string
+          p_category: string
+          p_starts_at: string
+          p_format: string
+          p_venue: string
+          p_fee_krw: number
+          p_capacity: number
+          p_school_only: boolean
+          p_party_name: string
+          p_occurrences: number
+        }
+        Returns: string
+      }
+      record_group_match_result: {
+        Args: { p_application_id: string; p_host_score: number; p_away_score: number; p_note: string }
+        Returns: undefined
+      }
+      review_group_match: {
+        Args: { p_application_id: string; p_rating: number; p_body: string }
+        Returns: undefined
+      }
+      read_group_notification: { Args: { p_id: string }; Returns: undefined }
       confirm_school_email: { Args: { p_code: string }; Returns: boolean }
       has_my_role: {
         Args: { p_role: Database["public"]["Enums"]["app_role"] }

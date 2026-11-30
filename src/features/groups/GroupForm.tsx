@@ -87,6 +87,17 @@ export function GroupForm({
             ))}
           </select>
         </label>
+        {!group && kind === 'meetup' && (
+          <label>
+            반복 일정
+            <select name="occurrences" defaultValue="1">
+              <option value="1">한 번만</option>
+              <option value="2">매주 같은 시간 · 총 2회</option>
+              <option value="4">매주 같은 시간 · 총 4회</option>
+              <option value="8">매주 같은 시간 · 총 8회</option>
+            </select>
+          </label>
+        )}
         <label>
           장소 또는 온라인 플랫폼
           <input
