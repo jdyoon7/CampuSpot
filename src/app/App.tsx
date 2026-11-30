@@ -5,6 +5,7 @@ import {
   Users,
   CalendarDays,
   BadgePercent,
+  MessageSquare,
   UserRound,
 } from 'lucide-react';
 import { groupsRoutes } from '../features/groups/routes';
@@ -32,6 +33,10 @@ export function App() {
         <NavLink to="/discounts">
           <BadgePercent size={20} />
           할인·혜택
+        </NavLink>
+        <NavLink to="/community">
+          <MessageSquare size={20} aria-hidden="true" />
+          자유게시판
         </NavLink>
         <NavLink to="/me">
           <UserRound size={20} />

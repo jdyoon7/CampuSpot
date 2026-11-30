@@ -67,7 +67,7 @@ function Board() {
   const [writing, setWriting] = useState(false);
   return (
     <>
-      <h1>커뮤니티</h1>
+      <h1>자유게시판</h1>
       <div className="core-actions">
         <button type="button" onClick={() => setWriting((value) => !value)}>
           {writing ? '글쓰기 닫기' : '글쓰기'}
@@ -76,7 +76,7 @@ function Board() {
       {writing && <PostForm onSaved={(id) => navigate(boardPath + '/' + id)} />}
       <div className="core-panel">
         <ReportList
-          title="자유게시판"
+          title="게시글"
           empty="아직 게시글이 없습니다."
           load={listPosts}
         >
@@ -178,7 +178,7 @@ function PostDetail({ id, account }: { id: string; account: Ready }) {
   const goBack = () => navigate(boardPath, { replace: true });
   return (
     <>
-      <Link to={boardPath}>← 커뮤니티</Link>
+      <Link to={boardPath}>← 자유게시판</Link>
       {!result ? (
         <p role="status">게시글을 불러오는 중입니다.</p>
       ) : 'error' in result ? (
@@ -275,7 +275,7 @@ export function CommunityPage() {
         )
       ) : (
         <>
-          <h1>커뮤니티</h1>
+          <h1>자유게시판</h1>
           {state.status === 'signed-out' && (
             <p>
               <Link to="/me">로그인</Link>하면 게시글을 읽고 쓸 수 있어요.
