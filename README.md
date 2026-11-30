@@ -5,7 +5,18 @@
 ## 현재 준비된 것
 
 React + TypeScript + Vite + Tailwind + Lucide, 5개 메뉴, 기능별 라우트 경계, Supabase 연결 진입점, ESLint/Prettier/Vitest/Playwright, GitHub Actions, 에디터 설정과 협업 문서.
-마이페이지에서 이메일 가입·로그인·복구, 프로필 관리와 학교 인증을 이용합니다. 개발용 Supabase 연결은 [계정 개발 안내](src/features/auth/README.md)를 따르세요. 실제 행사·할인 데이터, 쿠폰·결제·PWA는 후속 단계입니다.
+마이페이지에서 이메일 가입·로그인·복구, 프로필 관리와 학교 인증을 이용합니다. 개발용 Supabase 연결은 [계정 개발 안내](src/features/auth/README.md)를 따르세요.
+
+### 홈 화면에 설치
+
+HTTPS 환경이나 localhost의 빌드 미리보기에서 브라우저의 설치 메뉴를 이용합니다. iPhone Safari에서는 공유 메뉴의 **홈 화면에 추가**를 선택합니다.
+
+```sh
+npm run build
+npm run preview
+```
+
+서비스 워커는 빌드에서만 등록되며, 처음 접속 후 네트워크가 끊기면 안내 화면을 표시합니다. 캐시는 공개 오프라인 안내 한 페이지를 담습니다. 계정·혜택 조회와 등록은 인터넷 연결이 필요합니다.
 
 ## 시작
 

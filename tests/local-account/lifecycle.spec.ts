@@ -17,6 +17,9 @@ test('일반 이메일 가입, 세션 복원, 프로필, 복구, 비밀번호 �
   try {
     await page.goto('/me');
     await page.getByRole('button', { name: '회원가입', exact: true }).click();
+    await expect(
+      page.getByRole('heading', { name: '회원가입', exact: true }),
+    ).toBeVisible();
     await page.getByLabel('이메일', { exact: true }).fill(email);
     await page.getByLabel('비밀번호', { exact: true }).fill(password);
     await page.locator('button[type=submit]').click();
@@ -30,6 +33,9 @@ test('일반 이메일 가입, 세션 복원, 프로필, 복구, 비밀번호 �
         .error,
     ).toBeNull();
     await page.getByRole('button', { name: '로그인', exact: true }).click();
+    await expect(
+      page.getByRole('heading', { name: '로그인', exact: true }),
+    ).toBeVisible();
     await page.getByLabel('이메일', { exact: true }).fill(email);
     await page.getByLabel('비밀번호', { exact: true }).fill(password);
     await page.locator('button[type=submit]').click();

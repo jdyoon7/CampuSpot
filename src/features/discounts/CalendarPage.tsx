@@ -6,6 +6,7 @@ import { useAuth } from '../../shared/auth/useAuth';
 import { withBusinessLinks } from '../business/api';
 import { withBookmarkStatus } from './api/bookmarks';
 import { listCalendarOffers } from './api/calendar';
+import { offerPath } from './api/detail';
 import { BookmarkButton } from './components/BookmarkButton';
 import { CorrectionForm } from './components/CorrectionForm';
 import { OfferDetails } from './components/OfferDetails';
@@ -158,7 +159,9 @@ export function CalendarPage() {
           >
             {(offer) => (
               <>
-                <strong>{offer.store_name}</strong>
+                <strong>
+                  <Link to={offerPath(offer.id)}>{offer.store_name}</Link>
+                </strong>
                 <OfferDetails offer={offer} />
                 {offer.business && (
                   <Link
