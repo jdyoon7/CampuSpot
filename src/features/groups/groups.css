@@ -1,0 +1,29 @@
+.groups-form select,
+.groups-search select {
+  padding: 0.55rem;
+  border: 1px solid var(--core-border);
+  border-radius: 0.5rem;
+  background: var(--core-surface);
+}
+.groups-search {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: 0.8rem;
+}
+.groups-filters {
+  grid-column: 1 / -1;
+}
+.groups-filters label,
+.core-form label.groups-check {
+  display: flex;
+  align-items: center;
+}
+.groups-filters input,
+.groups-check input {
+  width: auto;
+}
+.groups-form form > [role='status'],
+.groups-form form > [role='alert'] {
+  margin-top: 0.5rem;
+}
