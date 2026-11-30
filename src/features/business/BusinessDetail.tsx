@@ -5,6 +5,7 @@ import { useAuth } from '../../shared/auth/useAuth';
 import { supabase } from '../../shared/lib/supabase';
 import { ActionForm } from '../auth/ActionForm';
 import { withBookmarkStatus } from '../discounts/api/bookmarks';
+import { offerPath } from '../discounts/api/detail';
 import { canReview } from '../discounts/api/review';
 import { searchPublished } from '../discounts/api/search';
 import { BookmarkButton } from '../discounts/components/BookmarkButton';
@@ -130,7 +131,9 @@ function BusinessOffers({ businessId }: { businessId: string }) {
       >
         {(offer) => (
           <>
-            <strong>{offer.store_name}</strong>
+            <strong>
+              <Link to={offerPath(offer.id)}>{offer.store_name}</Link>
+            </strong>
             <OfferDetails offer={offer} />
             {userId && (
               <BookmarkButton offerId={offer.id} initialSaved={offer.saved} />
