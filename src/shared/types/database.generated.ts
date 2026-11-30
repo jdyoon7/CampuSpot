@@ -898,6 +898,135 @@ export type Database = {
           },
         ]
       }
+      group_applications: {
+        Row: {
+          applicant_id: string
+          created_at: string
+          group_id: string
+          id: string
+          message: string
+          party_name: string | null
+          party_size: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          applicant_id: string
+          created_at?: string
+          group_id: string
+          id?: string
+          message: string
+          party_name?: string | null
+          party_size: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          applicant_id?: string
+          created_at?: string
+          group_id?: string
+          id?: string
+          message?: string
+          party_name?: string | null
+          party_size?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_applications_applicant_id_fkey"
+            columns: ["applicant_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_applications_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "group_recruitments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_recruitments: {
+        Row: {
+          approved_seats: number
+          capacity: number
+          category: string
+          created_at: string
+          description: string
+          fee_krw: number
+          format: string
+          id: string
+          kind: string
+          organizer_id: string
+          party_name: string | null
+          remaining_seats: number
+          starts_at: string
+          status: string
+          title: string
+          university_id: string | null
+          updated_at: string
+          venue: string
+        }
+        Insert: {
+          approved_seats?: number
+          capacity: number
+          category: string
+          created_at?: string
+          description: string
+          fee_krw: number
+          format: string
+          id?: string
+          kind: string
+          organizer_id: string
+          party_name?: string | null
+          remaining_seats?: never
+          starts_at: string
+          status?: string
+          title: string
+          university_id?: string | null
+          updated_at?: string
+          venue: string
+        }
+        Update: {
+          approved_seats?: number
+          capacity?: number
+          category?: string
+          created_at?: string
+          description?: string
+          fee_krw?: number
+          format?: string
+          id?: string
+          kind?: string
+          organizer_id?: string
+          party_name?: string | null
+          remaining_seats?: never
+          starts_at?: string
+          status?: string
+          title?: string
+          university_id?: string | null
+          updated_at?: string
+          venue?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_recruitments_organizer_id_fkey"
+            columns: ["organizer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_recruitments_university_id_fkey"
+            columns: ["university_id"]
+            isOneToOne: false
+            referencedRelation: "universities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       private_profiles: {
         Row: {
           campus_id: string | null
@@ -1113,6 +1242,35 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apply_to_group: {
+        Args: { p_id: string; p_party_size: number; p_party_name: string; p_message: string }
+        Returns: undefined
+      }
+      change_group_application: {
+        Args: { p_group_id: string; p_id: string; p_status: string }
+        Returns: undefined
+      }
+      save_group_recruitment: {
+        Args: {
+          p_title: string
+          p_description: string
+          p_category: string
+          p_starts_at: string
+          p_format: string
+          p_venue: string
+          p_fee_krw: number
+          p_capacity: number
+          p_kind: string
+          p_school_only: boolean
+          p_party_name: string
+          p_id?: string
+        }
+        Returns: string
+      }
+      set_group_recruitment_status: {
+        Args: { p_id: string; p_status: string }
+        Returns: undefined
+      }
       confirm_school_email: { Args: { p_code: string }; Returns: boolean }
       has_my_role: {
         Args: { p_role: Database["public"]["Enums"]["app_role"] }

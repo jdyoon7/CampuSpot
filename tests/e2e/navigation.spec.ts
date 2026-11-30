@@ -37,3 +37,14 @@ test('홈과 주 메뉴에서 자유게시판으로 이동할 수 있다', async
   await expect(page.getByRole('status')).toContainText('계정 서비스 연결');
   await expect(page.getByRole('region', { name: '관리 작업' })).toHaveCount(0);
 });
+
+test('모임 메뉴에서 대결과 모집 등록 경로를 열 수 있다', async ({ page }) => {
+  await page.goto('/groups');
+  await page.getByRole('link', { name: '단체 대결 보기' }).click();
+  await expect(page.getByRole('heading', { name: '단체 대결' })).toBeVisible();
+  await page.goto('/groups/matches/new');
+  await expect(
+    page.getByRole('heading', { name: '대결 모집하기' }),
+  ).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('계정 서비스 연결');
+});
