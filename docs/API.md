@@ -23,3 +23,7 @@ if (state.status === 'ready') {
 클라이언트 계정 작업은 `src/shared/auth/account.ts`에 있습니다. Edge 응답은 `{code}`이고 클라이언트가 사용자 메시지와 재시도 여부로 변환합니다. service_role 전용 issue_school_challenge는 브라우저에서 호출하지 않습니다. 프로필 사진은 비공개 core-avatars 버킷의 본인 UID/avatar.png에 저장하며 사용자 직접 쓰기는 허용하지 않습니다. 행사 포스터나 할인 증빙은 각각 별도 권한 정책을 가진 버킷이 필요합니다.
 
 현재 지원하는 역할 이름은 member, verified_student, event_organizer, business_owner, admin, super_admin입니다. 북마크, 포인트, 결제, 채팅, 알림 API는 후속 PR에서 추가합니다.
+
+## 공통 커뮤니티 API
+
+로그인 회원의 목록 조회와 본인 게시글·댓글 쓰기는 Supabase RLS 및 컬럼 권한을 따릅니다. `hide_community_post(p_post_id, p_reason)`는 관리자 역할과 사유를 확인하고 게시글의 공개를 중단합니다. 숨긴 글의 댓글도 조회할 수 없습니다.
