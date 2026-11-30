@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../shared/auth/useAuth';
 import { listMyOfferBookmarks } from './api/bookmarks';
+import { offerPath } from './api/detail';
 import { BookmarkButton } from './components/BookmarkButton';
 import { OfferDetails } from './components/OfferDetails';
 import { ReportList } from './components/ReportList';
@@ -25,7 +26,13 @@ export function BookmarksPage() {
         >
           {(offer) => (
             <>
-              <strong>{offer.store_name}</strong>
+              <strong>
+                {offer.available ? (
+                  <Link to={offerPath(offer.id)}>{offer.store_name}</Link>
+                ) : (
+                  offer.store_name
+                )}
+              </strong>
               {offer.available && offer.details && offer.source_url ? (
                 <OfferDetails
                   offer={{

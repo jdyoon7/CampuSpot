@@ -4,6 +4,7 @@ import { withBusinessLinks } from '../../business/api';
 import { formatKoreanDate } from '../../../shared/lib/date';
 import { searchPublished, type SearchFilters } from '../api/search';
 import { withBookmarkStatus } from '../api/bookmarks';
+import { offerPath } from '../api/detail';
 import { BookmarkButton } from './BookmarkButton';
 import { ReportList } from './ReportList';
 import { OfferDetails } from './OfferDetails';
@@ -120,7 +121,9 @@ export function PublishedOffers({
       >
         {(offer) => (
           <>
-            <strong>{offer.store_name}</strong>
+            <strong>
+              <Link to={offerPath(offer.id)}>{offer.store_name}</Link>
+            </strong>
             <OfferDetails offer={offer} />
             {offer.business && (
               <Link to={'/discounts/business/' + offer.business.business_id}>

@@ -3,6 +3,7 @@ import DiscountsPage from './DiscountsPage';
 import { ReviewPage } from './ReviewPage';
 import { CalendarPage } from './CalendarPage';
 import { BookmarksPage } from './BookmarksPage';
+import { OfferDetailPage } from './OfferDetailPage';
 import {
   BusinessDirectory,
   RegisterBusinessPage,
@@ -17,6 +18,7 @@ export const discountsRoutes = (
     <Route path="/discounts/review" element={<ReviewPage />} />
     <Route path="/discounts/calendar" element={<CalendarPage />} />
     <Route path="/discounts/saved" element={<BookmarksPage />} />
+    <Route path="/discounts/offers/:offerId" element={<OfferDetailPage />} />
     <Route path="/discounts/business" element={<BusinessDirectory />} />
     <Route path="/discounts/business/new" element={<RegisterBusinessPage />} />
     <Route
