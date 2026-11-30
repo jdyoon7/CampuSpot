@@ -1,5 +1,6 @@
 import { useCallback, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { z } from 'zod';
 import { useAuth } from '../../shared/auth/useAuth';
 import { formatKoreanDate } from '../../shared/lib/date';
 import { ReportList } from '../discounts/components/ReportList';
@@ -47,6 +48,14 @@ const defaultFilters: Filters = {
   freeOnly: false,
 };
 
+const optionalDate = z.union([z.literal(''), z.iso.date()]);
+const maximumFee = z.coerce.number().int().min(0).max(10000000);
+const seats = z.coerce.number().int().min(1).max(200);
+
+function koreanDayStart(day: string) {
+  return Date.parse(day + 'T00:00:00+09:00');
+}
+
 export default function GroupsPage({
   kind = 'meetup',
 }: {
@@ -55,6 +64,7 @@ export default function GroupsPage({
   const { state } = useAuth();
   const [filters, setFilters] = useState(defaultFilters);
   const [revision, setRevision] = useState(0);
+  const [searchError, setSearchError] = useState('');
   const load = useCallback(
     (page: number) => listGroups(kind, filters, page),
     [kind, filters],
@@ -63,12 +73,37 @@ export default function GroupsPage({
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const from = optionalDate.safeParse(data.get('starts_on'));
+    const until = optionalDate.safeParse(data.get('ends_on'));
+    const fee = maximumFee.safeParse(data.get('max_fee') || 0);
+    const remaining = seats.safeParse(data.get('min_seats') || 1);
+    if (
+      !from.success ||
+      !until.success ||
+      !fee.success ||
+      !remaining.success ||
+      (from.data && until.data && from.data > until.data)
+    ) {
+      setSearchError('검색 기간, 최대 참가비와 필요한 자리를 확인해 주세요.');
+      return;
+    }
+    setSearchError('');
     setFilters({
       query: String(data.get('query') ?? '').trim(),
       category: String(data.get('category') ?? ''),
       format: String(data.get('format') ?? ''),
       openOnly: data.has('open_only'),
       freeOnly: data.has('free_only'),
+      startsOn: from.data
+        ? new Date(koreanDayStart(from.data)).toISOString()
+        : undefined,
+      endsOn: until.data
+        ? new Date(koreanDayStart(until.data) + 86400000).toISOString()
+        : undefined,
+      maxFee: data.get('max_fee') ? fee.data : undefined,
+      minSeats: data.get('min_seats') ? remaining.data : undefined,
+      venue: String(data.get('venue') ?? '').trim(),
+      recurringOnly: data.has('recurring_only'),
     });
     setRevision((value) => value + 1);
   }
@@ -150,6 +185,37 @@ export default function GroupsPage({
                 <input name="free_only" type="checkbox" /> 무료만
               </label>
             </div>
+            <details className="groups-extra-filters">
+              <summary>상세 검색</summary>
+              <div className="groups-search">
+                <label>
+                  검색 시작일
+                  <input name="starts_on" type="date" />
+                </label>
+                <label>
+                  검색 종료일
+                  <input name="ends_on" type="date" />
+                </label>
+                <label>
+                  장소
+                  <input name="venue" type="search" maxLength={160} />
+                </label>
+                <label>
+                  최대 참가비 (원)
+                  <input name="max_fee" type="number" min={0} max={10000000} />
+                </label>
+                <label>
+                  필요한 자리 (명)
+                  <input name="min_seats" type="number" min={1} max={200} />
+                </label>
+                {kind === 'meetup' && (
+                  <label className="groups-check">
+                    <input name="recurring_only" type="checkbox" /> 정기 모임만
+                  </label>
+                )}
+              </div>
+            </details>
+            {searchError && <p role="alert">{searchError}</p>}
             <button type="submit">검색</button>
           </form>
           <div className="core-panel">

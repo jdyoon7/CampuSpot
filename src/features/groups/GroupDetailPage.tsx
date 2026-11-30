@@ -20,6 +20,7 @@ import { GroupForm } from './GroupForm';
 import { GroupFacts } from './GroupsPage';
 import { GroupSeries } from './GroupSeries';
 import { MatchResult } from '../matches/MatchResult';
+import { MatchSchedule } from '../matches/MatchSchedule';
 import { useGroupRealtime } from './notifications';
 
 type Changed = (message: string) => void;
@@ -83,6 +84,16 @@ function ApplicantPanel({
               내 신청 상태 · {statusLabels[application.status]} (
               {application.party_size}명)
             </p>
+          )}
+          {group.kind === 'match' && application?.status === 'approved' && (
+            <MatchSchedule
+              applicationId={application.id}
+              userId={userId}
+              canPropose={
+                beforeStart && group.approved_seats === application.party_size
+              }
+              onChanged={onChanged}
+            />
           )}
           {matchStarted && application?.status === 'approved' && (
             <MatchResult applicationId={application.id} side="away" />
@@ -257,6 +268,16 @@ function HostPanel({
                 item.status === 'approved' && (
                   <MatchResult applicationId={item.id} side="host" />
                 )}
+              {group.kind === 'match' && item.status === 'approved' && (
+                <MatchSchedule
+                  applicationId={item.id}
+                  userId={group.organizer_id}
+                  canPropose={
+                    canManage && group.approved_seats === item.party_size
+                  }
+                  onChanged={onChanged}
+                />
+              )}
               {canManage && item.status === 'approved' && (
                 <details>
                   <summary>참가 해제</summary>

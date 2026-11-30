@@ -27,6 +27,12 @@ export type Filters = {
   format: string;
   openOnly: boolean;
   freeOnly: boolean;
+  startsOn?: string;
+  endsOn?: string;
+  maxFee?: number;
+  minSeats?: number;
+  venue?: string;
+  recurringOnly?: boolean;
 };
 
 const pageSize = 20;
@@ -96,6 +102,16 @@ export async function listGroups(
   if (filters.category) query.eq('category', filters.category);
   if (filters.format) query.eq('format', filters.format);
   if (filters.freeOnly) query.eq('fee_krw', 0);
+  if (filters.startsOn) query.gte('starts_at', filters.startsOn);
+  if (filters.endsOn) query.lt('starts_at', filters.endsOn);
+  if (filters.maxFee !== undefined) query.lte('fee_krw', filters.maxFee);
+  if (filters.minSeats !== undefined)
+    query.gte('remaining_seats', filters.minSeats);
+  if (filters.venue) {
+    const literal = filters.venue.replace(/[\\%_]/g, '\\$&');
+    query.ilike('venue', '%' + literal + '%');
+  }
+  if (filters.recurringOnly) query.not('series_id', 'is', null);
   if (filters.openOnly)
     query
       .eq('status', 'open')
