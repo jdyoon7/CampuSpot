@@ -32,7 +32,7 @@ const sections = [
   },
   {
     to: '/community',
-    title: '커뮤니티',
+    title: '자유게시판',
     description: '게시글과 댓글 보기',
     Icon: MessageSquare,
   },

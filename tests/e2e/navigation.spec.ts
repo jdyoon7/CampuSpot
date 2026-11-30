@@ -13,17 +13,26 @@ test('모바일에서 세 기능의 진입 경로를 사용할 수 있다', asyn
   }
 });
 
-test('홈에서 커뮤니티로 이동하고 미연결 관리자 경로를 확인한다', async ({
-  page,
-}) => {
+test('홈과 주 메뉴에서 자유게시판으로 이동할 수 있다', async ({ page }) => {
   await page.goto('/');
   await expect(
     page.getByRole('heading', { name: 'CampuSpot', exact: true }),
   ).toBeVisible();
   const recent = page.getByRole('region', { name: '최근 공개 혜택' });
   await expect(recent.getByRole('status')).toContainText('혜택 서비스 연결');
-  await page.getByRole('link', { name: /커뮤니티/ }).click();
-  await expect(page.getByRole('heading', { name: '커뮤니티' })).toBeVisible();
+  await page
+    .getByRole('region', { name: '서비스 바로가기' })
+    .getByRole('link', { name: /자유게시판/ })
+    .click();
+  await expect(
+    page.getByRole('heading', { name: '자유게시판', exact: true }),
+  ).toBeVisible();
+  await page.goto('/discounts');
+  await page
+    .getByRole('navigation', { name: '주 메뉴' })
+    .getByRole('link', { name: '자유게시판', exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/community$/);
   await page.goto('/admin');
   await expect(page.getByRole('status')).toContainText('계정 서비스 연결');
   await expect(page.getByRole('region', { name: '관리 작업' })).toHaveCount(0);
