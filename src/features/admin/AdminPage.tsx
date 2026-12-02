@@ -4,6 +4,11 @@ import { canReview } from '../discounts/api/review';
 
 const tasks = [
   {
+    title: '모임 활동 분야 관리',
+    description: '모임과 단체 대결에 쓰는 활동 분야 추가·수정',
+    to: '/groups/categories',
+  },
+  {
     title: '커뮤니티 게시글 관리',
     description: '게시글을 확인하고 필요한 경우 공개 중단',
     to: '/community',

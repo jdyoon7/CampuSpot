@@ -949,6 +949,66 @@ export type Database = {
           },
         ]
       }
+      group_categories: {
+        Row: {
+          active: boolean
+          id: string
+          label: string
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          id?: string
+          label: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          id?: string
+          label?: string
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      group_category_subscriptions: {
+        Row: {
+          category_slug: string
+          created_at: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          category_slug: string
+          created_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          category_slug?: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_category_subscriptions_category_slug_fkey"
+            columns: ["category_slug"]
+            isOneToOne: false
+            referencedRelation: "group_categories"
+            referencedColumns: ["slug"]
+          },
+          {
+            foreignKeyName: "group_category_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       group_match_results: {
         Row: {
           application_id: string
@@ -1204,6 +1264,13 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "group_recruitments_category_fkey"
+            columns: ["category"]
+            isOneToOne: false
+            referencedRelation: "group_categories"
+            referencedColumns: ["slug"]
+          },
+          {
             foreignKeyName: "group_recruitments_organizer_id_fkey"
             columns: ["organizer_id"]
             isOneToOne: false
@@ -1442,6 +1509,10 @@ export type Database = {
         Args: { p_group_id: string; p_id: string; p_status: string }
         Returns: undefined
       }
+      save_group_category: {
+        Args: { p_slug: string; p_label: string; p_active: boolean; p_expected_updated_at?: string }
+        Returns: string
+      }
       save_group_recruitment: {
         Args: {
           p_title: string
@@ -1458,6 +1529,10 @@ export type Database = {
           p_id?: string
         }
         Returns: string
+      }
+      set_group_category_subscription: {
+        Args: { p_slug: string; p_subscribed: boolean }
+        Returns: undefined
       }
       set_group_recruitment_status: {
         Args: { p_id: string; p_status: string }

@@ -5,6 +5,7 @@ import { formatKoreanDate } from '../../shared/lib/date';
 import { ActionForm } from '../auth/ActionForm';
 import { ReportList } from '../discounts/components/ReportList';
 import { groupPath } from './api';
+import { GroupCategorySubscriptions } from './GroupCategorySubscriptions';
 import {
   listGroupNotifications,
   markGroupNotificationRead,
@@ -13,6 +14,7 @@ import {
 
 const labels: Record<string, string> = {
   application_received: '새 참가 신청',
+  category_new: '관심 분야 새 모집',
   approved: '참가 승인',
   rejected: '참가 거절',
   removed: '참가 해제',
@@ -94,7 +96,10 @@ export function GroupNotificationsPage() {
       <Link to="/groups">← 모임·대결</Link>
       <h1>모임 알림</h1>
       {state.status === 'ready' && (
-        <Notifications key={state.user.id} userId={state.user.id} />
+        <div className="core-stack" key={state.user.id}>
+          <GroupCategorySubscriptions />
+          <Notifications userId={state.user.id} />
+        </div>
       )}
       {state.status === 'signed-out' && (
         <p>
