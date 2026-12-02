@@ -5,7 +5,6 @@ import { useAuth } from '../../shared/auth/useAuth';
 import { formatKoreanDate } from '../../shared/lib/date';
 import { ReportList } from '../discounts/components/ReportList';
 import {
-  categories,
   formats,
   groupListPath,
   groupPath,
@@ -15,8 +14,10 @@ import {
   type Group,
 } from './api';
 
+import { useGroupCategories } from './categories';
+
 export function GroupFacts({ group }: { group: Group }) {
-  const category = categories[group.category as keyof typeof categories];
+  const category = group.group_categories?.label ?? group.category;
   const format = formats[group.format as keyof typeof formats];
   return (
     <div className="core-stack">
@@ -62,12 +63,15 @@ export default function GroupsPage({
   kind?: 'meetup' | 'match';
 }) {
   const { state } = useAuth();
+  const verifiedSchool =
+    state.status === 'ready' ? state.account.verifiedUniversityId : null;
+  const categoryCatalog = useGroupCategories();
   const [filters, setFilters] = useState(defaultFilters);
   const [revision, setRevision] = useState(0);
   const [searchError, setSearchError] = useState('');
   const load = useCallback(
-    (page: number) => listGroups(kind, filters, page),
-    [kind, filters],
+    (page: number) => listGroups(kind, filters, page, verifiedSchool),
+    [kind, filters, verifiedSchool],
   );
 
   function search(event: FormEvent<HTMLFormElement>) {
@@ -104,6 +108,7 @@ export default function GroupsPage({
       minSeats: data.get('min_seats') ? remaining.data : undefined,
       venue: String(data.get('venue') ?? '').trim(),
       recurringOnly: data.has('recurring_only'),
+      schoolOnly: Boolean(verifiedSchool) && data.has('school_only'),
     });
     setRevision((value) => value + 1);
   }
@@ -158,9 +163,10 @@ export default function GroupsPage({
               활동 분야
               <select name="category">
                 <option value="">전체</option>
-                {Object.entries(categories).map(([id, label]) => (
-                  <option key={id} value={id}>
-                    {label}
+                {categoryCatalog.items?.map((category) => (
+                  <option key={category.id} value={category.slug}>
+                    {category.label}
+                    {category.active ? '' : ' (기존 모집)'}
                   </option>
                 ))}
               </select>
@@ -185,6 +191,20 @@ export default function GroupsPage({
                 <input name="free_only" type="checkbox" /> 무료만
               </label>
             </div>
+            {verifiedSchool && (
+              <label className="groups-check">
+                <input name="school_only" type="checkbox" /> 인증한 학교 한정
+                모집만
+              </label>
+            )}
+            {categoryCatalog.failure && (
+              <p role="status">
+                {categoryCatalog.failure}{' '}
+                <button type="button" onClick={categoryCatalog.refresh}>
+                  분야 다시 불러오기
+                </button>
+              </p>
+            )}
             <details className="groups-extra-filters">
               <summary>상세 검색</summary>
               <div className="groups-search">

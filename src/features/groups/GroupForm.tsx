@@ -2,13 +2,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../shared/auth/useAuth';
 import { ActionForm } from '../auth/ActionForm';
 import {
-  categories,
   formats,
   groupListPath,
   groupPath,
   saveGroup,
   type Group,
 } from './api';
+
+import { useGroupCategories } from './categories';
 
 function localDate(value: string) {
   return new Date(Date.parse(value) + 9 * 60 * 60 * 1000)
@@ -27,6 +28,27 @@ export function GroupForm({
   canUseSchool: boolean;
   onSaved: (id: string) => void;
 }) {
+  const { items, failure, refresh } = useGroupCategories();
+  const availableCategories = items?.filter(
+    (category) => category.active || category.slug === group?.category,
+  );
+  if (failure)
+    return (
+      <p role="alert">
+        {failure}{' '}
+        <button type="button" onClick={refresh}>
+          다시 불러오기
+        </button>
+      </p>
+    );
+  if (!availableCategories)
+    return <p role="status">활동 분야를 불러오는 중입니다.</p>;
+  if (!availableCategories.length)
+    return <p>등록 가능한 활동 분야가 없습니다.</p>;
+  const defaultCategory =
+    group?.category ??
+    availableCategories.find((category) => category.slug === 'sports')?.slug ??
+    availableCategories[0].slug;
   return (
     <section
       className="core-panel core-form groups-form"
@@ -60,10 +82,11 @@ export function GroupForm({
         </label>
         <label>
           활동 분야
-          <select name="category" defaultValue={group?.category ?? 'sports'}>
-            {Object.entries(categories).map(([id, label]) => (
-              <option key={id} value={id}>
-                {label}
+          <select name="category" defaultValue={defaultCategory}>
+            {availableCategories.map((category) => (
+              <option key={category.id} value={category.slug}>
+                {category.label}
+                {category.active ? '' : ' (비활성)'}
               </option>
             ))}
           </select>

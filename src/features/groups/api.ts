@@ -2,13 +2,6 @@ import { z } from 'zod';
 import { AccountError, client } from '../../shared/auth/account';
 import type { Database } from '../../shared/types/database.generated';
 
-export const categories = {
-  sports: '스포츠',
-  gaming: '게임',
-  hobby: '취미',
-  social: '친목',
-  other: '기타',
-};
 export const formats = { offline: '오프라인', online: '온라인' };
 export const statusLabels: Record<string, string> = {
   pending: '승인 대기',
@@ -17,7 +10,11 @@ export const statusLabels: Record<string, string> = {
   withdrawn: '신청 취소',
   removed: '참가 해제',
 };
-export type Group = Database['public']['Tables']['group_recruitments']['Row'];
+export type Group =
+  Database['public']['Tables']['group_recruitments']['Row'] & {
+    group_categories: { label: string } | null;
+  };
+const groupFields = '*,group_categories(label)';
 export type ApplicationStatus =
   'approved' | 'rejected' | 'withdrawn' | 'removed';
 export type GroupStatus = 'open' | 'closed' | 'canceled';
@@ -33,10 +30,11 @@ export type Filters = {
   minSeats?: number;
   venue?: string;
   recurringOnly?: boolean;
+  schoolOnly?: boolean;
 };
 
 const pageSize = 20;
-const category = z.enum(['sports', 'gaming', 'hobby', 'social', 'other']);
+const category = z.string().regex(/^[a-z][a-z0-9-]{1,39}$/);
 const format = z.enum(['offline', 'online']);
 const kind = z.enum(['meetup', 'match']);
 const formText = (max: number) => z.string().trim().min(1).max(max);
@@ -90,11 +88,16 @@ export async function listGroups(
   type: 'meetup' | 'match',
   filters: Filters,
   page: number,
+  verifiedSchool?: string | null,
 ) {
+  if (filters.schoolOnly && !verifiedSchool)
+    return { items: [], hasNext: false };
   const query = client()
     .from('group_recruitments')
-    .select('*')
+    .select(groupFields)
     .eq('kind', type);
+  if (filters.schoolOnly && verifiedSchool)
+    query.eq('university_id', verifiedSchool);
   if (filters.query) {
     const literal = filters.query.replace(/[\\%_]/g, '\\$&');
     query.ilike('title', '%' + literal + '%');
@@ -129,7 +132,7 @@ export async function getGroup(id: string) {
   if (!z.uuid().safeParse(id).success) return null;
   const { data, error } = await client()
     .from('group_recruitments')
-    .select('*')
+    .select(groupFields)
     .eq('id', id)
     .maybeSingle();
   if (error) throw failure(error, '모집 정보를 불러오지 못했습니다.');
@@ -275,7 +278,7 @@ export async function listOwnedGroups(userId: string, page: number) {
   const start = page * pageSize;
   const { data, error } = await client()
     .from('group_recruitments')
-    .select('*')
+    .select(groupFields)
     .eq('organizer_id', userId)
     .order('created_at', { ascending: false })
     .order('id')
